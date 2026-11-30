@@ -1,0 +1,15 @@
+{
+  "vouchers": [
+    {
+      "platform": "Shopee",
+      "code": "MA_THAT_TU_NGUON_DUOC_PHEP",
+      "discount": "Ví dụ: giảm 10%",
+      "title": "Tên voucher do nguồn cung cấp",
+      "detail": "Thay nội dung này bằng điều kiện voucher đã xác minh.",
+      "category": "Toàn sàn",
+      "expiry": "2026-12-31",
+      "updated": "2026-12-01",
+      "url": "https://shopee.vn/"
+    }
+  ]
+}
