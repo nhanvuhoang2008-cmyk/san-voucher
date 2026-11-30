@@ -2,110 +2,89 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Tổng hợp voucher Shopee và TikTok Shop từ các nguồn được phép.">
-<title>Săn Voucher | Shopee & TikTok Shop</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6d4aff">
+<title>Săn Voucher – Mã giảm giá mỗi ngày</title>
 <style>
-:root{--bg:#f5f7fb;--ink:#172033;--muted:#68758a;--line:#e4e9f1;--card:#fff;--red:#ee4d2d;--dark:#171717;--green:#16865b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-header{background:linear-gradient(120deg,#202c45,#111827);color:#fff;padding:28px 18px 22px}
-.wrap{max-width:1040px;margin:auto}h1{margin:0;font-size:clamp(27px,5vw,40px)}header p{margin:6px 0 0;color:#d5deeb}
-main{padding:22px 16px 48px}.notice{background:#fff8e8;border:1px solid #f2d79c;color:#72541b;padding:12px 14px;border-radius:12px;margin-bottom:18px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar input,.toolbar select{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;min-width:0}.toolbar input{flex:1;min-width:190px}
-.tabs{display:flex;gap:8px;margin-bottom:16px}.tab{border:1px solid var(--line);background:#fff;padding:9px 15px;border-radius:999px;font-weight:700;cursor:pointer}.tab.active{background:#202c45;color:#fff;border-color:#202c45}
-.status{font-size:13px;color:var(--muted);margin:8px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 5px 18px #16233b08;display:flex;flex-direction:column;gap:10px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.shop{font-weight:800;font-size:13px;padding:5px 9px;border-radius:7px;color:#fff}.shopee{background:var(--red)}.tiktok{background:var(--dark)}.tag{font-size:11px;color:var(--green);font-weight:800}
-.discount{font-size:25px;font-weight:850;letter-spacing:-.5px}.desc{color:var(--muted);min-height:42px}.meta{font-size:12px;color:var(--muted);display:grid;gap:3px}
-.actions{display:flex;gap:8px;margin-top:auto}.btn{border:0;border-radius:9px;padding:10px 12px;font-weight:750;cursor:pointer;text-decoration:none;text-align:center;font:inherit;font-weight:750}.copy{background:#edf2f8;color:#25334a;flex:1}.visit{background:#202c45;color:#fff;flex:1}.empty{background:#fff;border:1px dashed #cbd4e1;padding:28px;border-radius:14px;text-align:center;color:var(--muted);grid-column:1/-1}
-footer{border-top:1px solid var(--line);padding:18px 16px;color:var(--muted);font-size:12px;text-align:center}
-.admin{margin-top:24px;background:#fff;border:1px solid var(--line);padding:16px;border-radius:14px}.admin h2{font-size:17px;margin:0 0 6px}.admin p{color:var(--muted);font-size:13px;margin:0 0 12px}.adminrow{display:flex;gap:8px;flex-wrap:wrap}.adminrow input{flex:1;min-width:220px;padding:11px;border:1px solid var(--line);border-radius:9px;font:inherit}.adminrow button{background:#202c45;color:#fff;border:0;border-radius:9px;padding:10px 14px;font-weight:700}
-@media(max-width:520px){.tabs{overflow:auto}.tab{white-space:nowrap}.toolbar select{flex:1}}
+:root{--bg:#f6f5fb;--ink:#17152a;--muted:#77748b;--purple:#6d4aff;--line:#e9e6f2;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:linear-gradient(120deg,#5435db,#8b5cf6);color:#fff;padding:28px 18px 36px}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:850;font-size:22px;letter-spacing:-.5px}.tag{font-size:12px;background:#ffffff25;padding:7px 11px;border-radius:30px}
+.hero{padding:32px 0 4px}.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 10px;letter-spacing:-1px}.hero p{margin:0;color:#eee8ff;max-width:620px}
+.searchbar{display:flex;gap:9px;margin-top:22px;max-width:700px}.searchbar input{flex:1;min-width:0;border:0;border-radius:12px;padding:14px 15px;font:inherit;outline:none}.searchbar button{border:0;border-radius:12px;background:#20134f;color:white;padding:0 18px;font-weight:700}
+main{padding:22px 0 50px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:8px 0 18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 14px;border-radius:30px;font-weight:700;cursor:pointer}.tab.active{background:var(--purple);border-color:var(--purple);color:#fff}
+#status{font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 5px 20px #24145b08;display:flex;flex-direction:column;min-height:210px}
+.cardtop{display:flex;justify-content:space-between;gap:8px;align-items:center}.shop{font-size:12px;font-weight:800;padding:5px 9px;border-radius:8px;background:#f0edff;color:#5c3fe0}.shop.tiktok{background:#eafafa;color:#087b80}.expiry{font-size:11px;color:var(--muted)}
+.card h2{font-size:18px;line-height:1.25;margin:15px 0 5px}.desc{color:var(--muted);font-size:13px;margin:0 0 14px}.codebox{margin-top:auto;display:flex;align-items:center;gap:8px;background:#f8f7fc;border:1px dashed #cfc8ed;border-radius:11px;padding:9px}.code{font-weight:850;letter-spacing:1px;overflow-wrap:anywhere;flex:1}.copy{border:0;background:var(--purple);color:white;border-radius:8px;padding:8px 11px;font-weight:750;cursor:pointer}.claim{display:block;text-align:center;text-decoration:none;color:var(--purple);font-weight:750;margin-top:10px;font-size:13px}
+.empty{grid-column:1/-1;text-align:center;padding:38px 15px;color:var(--muted);background:white;border-radius:15px;border:1px solid var(--line)}
+.note{margin-top:22px;padding:14px 16px;background:#fff9e8;border:1px solid #f4e5b6;border-radius:12px;color:#72591c;font-size:13px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.searchbar{flex-direction:column}.searchbar button{padding:13px}.top{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>🎟️ Săn Voucher</h1><p>Tổng hợp ưu đãi Shopee và TikTok Shop từ nguồn được phép.</p></div></header>
+<header><div class="wrap">
+  <div class="top"><div class="brand">🎟️ SĂN VOUCHER</div><div class="tag">Cập nhật ưu đãi dễ dàng</div></div>
+  <section class="hero"><h1>Săn mã giảm giá<br>nhanh – gọn – tiện</h1>
+  <p>Tìm voucher Shopee và TikTok Shop trong một nơi. Kiểm tra điều kiện và hạn sử dụng trước khi áp dụng.</p>
+  <div class="searchbar"><input id="search" type="search" placeholder="Tìm voucher, ví dụ: freeship, giảm giá..." aria-label="Tìm voucher"><button id="clear">Xóa tìm kiếm</button></div></section>
+</div></header>
 <main class="wrap">
-<div class="notice"><strong>Lưu ý:</strong> Voucher hiển thị chỉ đáng tin khi được cung cấp từ nguồn chính thức/đối tác được phép. Bản mẫu này chưa có mã đang hoạt động; đừng coi dữ liệu minh họa là ưu đãi thật.</div>
-<div class="toolbar">
-<input id="search" type="search" placeholder="Tìm theo mã, ngành hàng, mô tả…">
-<select id="sort"><option value="new">Mới nhất trước</option><option value="expiry">Sắp hết hạn trước</option></select>
-</div>
-<div class="tabs">
-<button class="tab active" data-filter="all">Tất cả</button>
-<button class="tab" data-filter="Shopee">Shopee</button>
-<button class="tab" data-filter="TikTok Shop">TikTok Shop</button>
-</div>
-<div id="status" class="status" aria-live="polite">Đang tải danh sách voucher…</div>
-<section id="list" class="grid"></section>
-
-<section class="admin">
-<h2>Kết nối nguồn voucher được phép</h2>
-<p>Dán đường dẫn JSON do nền tảng/đối tác cung cấp hoặc do vua quản lý. Trình duyệt cần được nguồn đó cho phép CORS. Không dùng bot quét trái phép website hay lấy mã riêng tư.</p>
-<div class="adminrow">
-<input id="feedUrl" type="url" placeholder="https://example.com/vouchers.json">
-<button id="loadFeed">Tải nguồn</button>
-</div>
-</section>
+  <div class="toolbar"><div class="tabs" role="group" aria-label="Lọc theo cửa hàng">
+    <button class="tab active" data-shop="all">Tất cả</button><button class="tab" data-shop="Shopee">Shopee</button><button class="tab" data-shop="TikTok Shop">TikTok Shop</button>
+  </div><div id="status">Đang tải dữ liệu…</div></div>
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <div class="note"><strong>Lưu ý:</strong> Mã hiển thị chỉ có hiệu lực khi đáp ứng điều kiện của nhà bán hàng/nền tảng. Dữ liệu mẫu được đánh dấu DEMO, không phải mã thật. Website chỉ nên đăng voucher và liên kết từ nguồn được phép.</div>
 </main>
-<footer>Website độc lập, không thuộc Shopee hoặc TikTok. Tên thương hiệu chỉ dùng để nhận diện nền tảng. Luôn kiểm tra điều kiện, thời hạn và khả năng áp dụng tại trang bán hàng.</footer>
+<footer><div class="wrap">© <span id="year"></span> Săn Voucher · Website tổng hợp thông tin ưu đãi. Không thuộc sở hữu của Shopee hoặc TikTok.</div></footer>
 <script>
-const demo = [
- {platform:"Shopee",code:"DEMO-SHOPEE",discount:"Mã minh họa",title:"Voucher mẫu Shopee",detail:"Dữ liệu minh họa để xem giao diện — không dùng khi thanh toán.",category:"Mẫu",expiry:"2099-12-31",url:"https://shopee.vn/"},
- {platform:"TikTok Shop",code:"DEMO-TIKTOK",discount:"Mã minh họa",title:"Voucher mẫu TikTok Shop",detail:"Dữ liệu minh họa để xem giao diện — không phải mã thật.",category:"Mẫu",expiry:"2099-12-31",url:"https://www.tiktok.com/shop"}
+const DEMO = [
+ {shop:"Shopee",title:"Voucher mẫu giảm giá đơn hàng",description:"Dữ liệu minh họa – thay bằng voucher hợp lệ khi có nguồn.",code:"DEMO-SHOPEE",expiry:"Dữ liệu mẫu",url:"https://shopee.vn/"},
+ {shop:"TikTok Shop",title:"Ưu đãi mẫu TikTok Shop",description:"Dữ liệu minh họa – không đảm bảo áp dụng được.",code:"DEMO-TIKTOK",expiry:"Dữ liệu mẫu",url:"https://www.tiktok.com/shop"}
 ];
-let vouchers=[],filter="all";
-const $=id=>document.getElementById(id);
-function safeDate(v){const d=new Date(v);return Number.isNaN(d.getTime())?null:d}
-function validVoucher(v){
- return v && ["Shopee","TikTok Shop"].includes(v.platform) &&
- typeof v.code==="string" && typeof v.title==="string" &&
- typeof v.url==="string" && /^https:\/\/(shopee\.vn|www\.tiktok\.com|seller-[a-z0-9.-]+|[a-z0-9.-]+)$/.test(new URL(v.url).origin) &&
- safeDate(v.expiry);
-}
+let vouchers=DEMO, activeShop="all";
+const grid=document.querySelector("#grid"), search=document.querySelector("#search"), statusEl=document.querySelector("#status");
+function safeUrl(value){try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.href:"#"}catch{return "#"}}
 function render(){
- const q=$("search").value.trim().toLowerCase();
- let rows=vouchers.filter(v=>(filter==="all"||v.platform===filter) &&
- [v.code,v.title,v.detail,v.category].join(" ").toLowerCase().includes(q));
- rows.sort((a,b)=>$("sort").value==="expiry"?(safeDate(a.expiry)-safeDate(b.expiry)):(safeDate(b.updated||b.expiry)-safeDate(a.updated||a.expiry)));
- $("status").textContent=`Hiển thị ${rows.length} voucher · Dữ liệu cần được kiểm tra tại nền tảng trước khi sử dụng.`;
- $("list").innerHTML="";
- if(!rows.length){$("list").innerHTML='<div class="empty">Chưa có voucher phù hợp. Hãy kết nối nguồn JSON hợp lệ ở bên dưới.</div>';return}
- rows.forEach(v=>{
+ const q=search.value.trim().toLocaleLowerCase("vi");
+ const list=vouchers.filter(v=>(activeShop==="all"||v.shop===activeShop)&&[v.title,v.description,v.code,v.shop].join(" ").toLocaleLowerCase("vi").includes(q));
+ statusEl.textContent=`${list.length} voucher · ${vouchers===DEMO?"đang dùng dữ liệu mẫu":"đã tải từ nguồn dữ liệu"}`;
+ grid.innerHTML="";
+ if(!list.length){grid.innerHTML='<div class="empty">Không tìm thấy voucher phù hợp.</div>';return}
+ list.forEach(v=>{
   const card=document.createElement("article");card.className="card";
-  const top=document.createElement("div");top.className="top";
-  const shop=document.createElement("span");shop.className="shop "+(v.platform==="Shopee"?"shopee":"tiktok");shop.textContent=v.platform;
-  const tag=document.createElement("span");tag.className="tag";tag.textContent="NGUỒN CUNG CẤP";
-  top.append(shop,tag);
-  const discount=document.createElement("div");discount.className="discount";discount.textContent=v.discount||"Ưu đãi";
-  const title=document.createElement("strong");title.textContent=v.title;
-  const detail=document.createElement("div");detail.className="desc";detail.textContent=v.detail||"Xem điều kiện tại nền tảng.";
-  const meta=document.createElement("div");meta.className="meta";
-  const code=document.createElement("span");code.textContent="Mã: "+v.code;
-  const expiry=document.createElement("span");expiry.textContent="Hạn: "+new Date(v.expiry).toLocaleDateString("vi-VN");
-  const cat=document.createElement("span");cat.textContent="Danh mục: "+(v.category||"Khác");
-  meta.append(code,expiry,cat);
-  const actions=document.createElement("div");actions.className="actions";
-  const copy=document.createElement("button");copy.className="btn copy";copy.textContent="Sao chép mã";copy.onclick=async()=>{try{await navigator.clipboard.writeText(v.code);copy.textContent="Đã sao chép!"}catch(e){copy.textContent="Không sao chép được"}};
-  const visit=document.createElement("a");visit.className="btn visit";visit.textContent="Xem ưu đãi";visit.href=v.url;visit.target="_blank";visit.rel="noopener noreferrer";
-  actions.append(copy,visit);card.append(top,discount,title,detail,meta,actions);$("list").append(card);
+  const top=document.createElement("div");top.className="cardtop";
+  const shop=document.createElement("span");shop.className="shop"+(v.shop==="TikTok Shop"?" tiktok":"");shop.textContent=v.shop;
+  const expiry=document.createElement("span");expiry.className="expiry";expiry.textContent=v.expiry||"Chưa rõ hạn";
+  top.append(shop,expiry);
+  const h=document.createElement("h2");h.textContent=v.title||"Voucher";
+  const d=document.createElement("p");d.className="desc";d.textContent=v.description||"Xem điều kiện tại trang áp dụng.";
+  const codebox=document.createElement("div");codebox.className="codebox";
+  const code=document.createElement("span");code.className="code";code.textContent=v.code||"Không có mã";
+  const copy=document.createElement("button");copy.className="copy";copy.textContent="Sao chép";
+  copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(v.code||"");copy.textContent="Đã chép";setTimeout(()=>copy.textContent="Sao chép",1400)}catch{copy.textContent="Không chép được"}});
+  codebox.append(code,copy);
+  const a=document.createElement("a");a.className="claim";a.href=safeUrl(v.url);a.target="_blank";a.rel="noopener noreferrer";a.textContent="Xem ưu đãi ↗";
+  card.append(top,h,d,codebox,a);grid.append(card);
  });
 }
-async function load(url){
- $("status").textContent="Đang tải nguồn voucher…";
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{activeShop=b.dataset.shop;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()}));
+search.addEventListener("input",render);document.querySelector("#clear").addEventListener("click",()=>{search.value="";render()});
+document.querySelector("#year").textContent=new Date().getFullYear();
+async function loadFeed(){
+ const params=new URLSearchParams(location.search), feed=params.get("feed")||"voucher-feed.json";
  try{
-  const r=await fetch(url,{headers:{"Accept":"application/json"}});
-  if(!r.ok)throw Error("HTTP "+r.status);
-  const data=await r.json(),arr=Array.isArray(data)?data:data.vouchers;
-  if(!Array.isArray(arr))throw Error("JSON cần là một mảng hoặc có thuộc tính vouchers.");
-  const cleaned=arr.filter(v=>{try{return validVoucher(v)}catch(e){return false}});
-  vouchers=cleaned;render();
-  $("status").textContent=`Đã tải ${cleaned.length} voucher hợp lệ từ nguồn đã nhập.`;
- }catch(e){$("status").textContent="Không tải được nguồn: "+e.message+". Kiểm tra URL, định dạng JSON và quyền CORS.";vouchers=[];render()}
+  const res=await fetch(feed,{cache:"no-store"});if(!res.ok)throw new Error("feed unavailable");
+  const data=await res.json();if(!Array.isArray(data.vouchers))throw new Error("invalid format");
+  vouchers=data.vouchers.filter(v=>["Shopee","TikTok Shop"].includes(v.shop)&&v.title&&v.code&&v.url);
+ }catch(e){vouchers=DEMO}
+ render();
 }
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;render()}));
-$("search").addEventListener("input",render);$("sort").addEventListener("change",render);
-$("loadFeed").addEventListener("click",()=>{const u=$("feedUrl").value.trim();if(u.startsWith("https://"))load(u);else $("status").textContent="Vui lòng nhập URL HTTPS hợp lệ."});
-vouchers=demo;render();
+loadFeed();
 </script>
 </body></html>

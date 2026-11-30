@@ -1,27 +1,29 @@
-# Website Săn Voucher
+SAN VOUCHER – PHIEN BAN 2
 
-## Chạy thử
-Mở `index.html` bằng trình duyệt. Trang có dữ liệu DEMO được ghi rõ là minh họa, không phải voucher thật.
+Cac tep:
+- index.html: giao dien responsive, tim kiem, loc Shopee/TikTok Shop, sao chep ma.
+- voucher-feed.json: du lieu mau de website doc.
+- README.txt: huong dan.
 
-## Kết nối nguồn dữ liệu tự động
-1. Cần có nguồn JSON HTTPS từ chương trình affiliate/đối tác/nền tảng mà bạn được phép sử dụng.
-2. Nguồn phải cho phép trình duyệt đọc dữ liệu (CORS).
-3. Dán URL JSON vào ô "Kết nối nguồn voucher được phép".
-4. Cấu trúc dữ liệu mẫu nằm trong `voucher-feed.json`.
+CAP NHAT VOUCHER:
+1. Sua voucher-feed.json, thay du lieu DEMO bang voucher that tu nguon ma vua duoc phep su dung.
+2. Moi voucher can co cac truong:
+   shop: "Shopee" hoac "TikTok Shop"
+   title: tieu de
+   description: dieu kien/ghi chu
+   code: ma voucher
+   expiry: han su dung
+   url: lien ket hop le bat dau bang https://
+3. Khong tu dong thu thap/scrape trang ma khong duoc cap phep. Neu doi tac cung cap API/feed, can kiem tra dieu khoan va kha nang truy cap tu trinh duyet (CORS). Neu API can khoa bi mat, khong dat khoa trong tep HTML/JSON cong khai; can may chu trung gian an toan.
+4. Hien tai tep JSON chi la du lieu mau, chua ket noi API Shopee/TikTok va chua co ma that.
 
-Mỗi voucher cần có:
-- `platform`: `Shopee` hoặc `TikTok Shop`
-- `code`, `title`, `url`, `expiry`
-- Có thể thêm `discount`, `detail`, `category`, `updated`
+CAP NHAT GITHUB PAGES:
+1. Mo repository GitHub cua vua.
+2. Mo thu muc goc (noi dang co index.html).
+3. Chon Add file > Upload files.
+4. Tai len index.html va voucher-feed.json moi, ghi de tep cu neu duoc hoi.
+5. Bam Commit changes.
+6. Mo website GitHub Pages va nhan Ctrl+F5 de tai lai.
 
-Không có API/feed chính thức hoặc quyền truy cập thì không thể tự động lấy voucher thật một cách đáng tin cậy. Không scrape trái phép, không bịa mã, không cam kết mã còn hiệu lực. Luôn xác minh mã, hạn và điều kiện ở ứng dụng chính thức.
-
-## Đưa lên mạng miễn phí
-Có thể dùng GitHub Pages:
-1. Tạo tài khoản GitHub (nếu đủ điều kiện; nếu chưa đủ tuổi, nhờ phụ huynh/người giám hộ hỗ trợ).
-2. Tạo repository mới, tải `index.html` lên và đặt làm trang chủ.
-3. Vào Settings -> Pages -> Deploy from a branch -> chọn `main` và `/root`.
-4. GitHub cấp địa chỉ dạng `https://TEN-TAI-KHOAN.github.io/TEN-REPO/`.
-
-## Kiếm tiền
-Có thể bổ sung liên kết affiliate khi được chương trình tương ứng chấp thuận. Cần công khai rõ liên kết tiếp thị liên kết; điều khoản, thanh toán và tài khoản có thể yêu cầu người đủ tuổi hoặc người giám hộ. Quảng cáo chỉ nên tích hợp sau khi có nội dung hữu ích và đáp ứng chính sách của mạng quảng cáo.
+LIEN KET AFFILIATE:
+Chi them lien ket affiliate sau khi tai khoan duoc duyet va vua co duong dan affiliate hop le tu nen tang. Khong tu che ma gioi thieu/ma giam gia.

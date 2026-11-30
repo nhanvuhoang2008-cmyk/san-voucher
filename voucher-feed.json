@@ -1,15 +1,21 @@
 {
+  "updated_at": "2026-12-01",
   "vouchers": [
     {
-      "platform": "Shopee",
-      "code": "MA_THAT_TU_NGUON_DUOC_PHEP",
-      "discount": "Ví dụ: giảm 10%",
-      "title": "Tên voucher do nguồn cung cấp",
-      "detail": "Thay nội dung này bằng điều kiện voucher đã xác minh.",
-      "category": "Toàn sàn",
-      "expiry": "2026-12-31",
-      "updated": "2026-12-01",
+      "shop": "Shopee",
+      "title": "Ví dụ: mã giảm giá Shopee",
+      "description": "Thay bằng thông tin voucher thật từ nguồn được phép.",
+      "code": "DEMO-SHOPEE",
+      "expiry": "Mẫu minh họa",
       "url": "https://shopee.vn/"
+    },
+    {
+      "shop": "TikTok Shop",
+      "title": "Ví dụ: mã giảm giá TikTok Shop",
+      "description": "Thay bằng thông tin voucher thật từ nguồn được phép.",
+      "code": "DEMO-TIKTOK",
+      "expiry": "Mẫu minh họa",
+      "url": "https://www.tiktok.com/shop"
     }
   ]
 }
