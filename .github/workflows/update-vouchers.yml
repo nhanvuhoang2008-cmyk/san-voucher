@@ -1,0 +1,83 @@
+name: Update voucher feed
+
+on:
+  schedule:
+    # GitHub Actions cron uses UTC. Runs hourly at minute 17.
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voucher-feed-update
+  cancel-in-progress: false
+
+jobs:
+  update-vouchers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check for an authorized voucher feed
+        env:
+          VOUCHER_FEED_URL: ${{ secrets.VOUCHER_FEED_URL }}
+          VOUCHER_FEED_TOKEN: ${{ secrets.VOUCHER_FEED_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${VOUCHER_FEED_URL:-}" ]; then
+            echo "VOUCHER_FEED_URL is not configured."
+            echo "No external feed was fetched; keeping the current demo/local feed."
+            exit 0
+          fi
+
+          args=(--fail --silent --show-error --location --max-time 30)
+          if [ -n "${VOUCHER_FEED_TOKEN:-}" ]; then
+            args+=(--header "Authorization: Bearer ${VOUCHER_FEED_TOKEN}")
+          fi
+
+          curl "${args[@]}" "$VOUCHER_FEED_URL" -o /tmp/voucher-feed.json
+
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("/tmp/voucher-feed.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+
+          if not isinstance(data, dict) or not isinstance(data.get("vouchers"), list):
+              raise SystemExit("Feed must be a JSON object with a 'vouchers' array.")
+
+          allowed_shops = {"Shopee", "TikTok Shop"}
+          for i, item in enumerate(data["vouchers"]):
+              if not isinstance(item, dict):
+                  raise SystemExit(f"Voucher {i} must be an object.")
+              for field in ("shop", "title", "code", "url"):
+                  if not isinstance(item.get(field), str) or not item[field].strip():
+                      raise SystemExit(f"Voucher {i} is missing a valid '{field}'.")
+              if item["shop"] not in allowed_shops:
+                  raise SystemExit(f"Voucher {i} has an unsupported shop.")
+              if not item["url"].startswith("https://"):
+                  raise SystemExit(f"Voucher {i} URL must use HTTPS.")
+
+          Path("voucher-feed.json").write_text(
+              json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
+          print(f"Validated {len(data['vouchers'])} vouchers.")
+          PY
+
+      - name: Commit updated voucher feed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- voucher-feed.json; then
+            echo "No voucher-feed changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voucher-feed.json
+          git commit -m "Update voucher feed"
+          git push
